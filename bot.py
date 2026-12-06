@@ -9,13 +9,8 @@ from aiogram.utils.keyboard import InlineKeyboardBuilder
 from catalog import CATEGORIES, SOURCE_DATE, TOTAL_BENEFITS
 
 dp = Dispatcher()
-VERSION = "2.0.0"
+VERSION = "2.0.1"
 PAGE_SIZE = 8
-NOTICE = (
-    "Справочная информация по предоставленному материалу. "
-    "Право на поддержку, размер и порядок оформления уточняйте в ведомстве: "
-    "они зависят от региона и действующих правил."
-)
 
 
 def normalize(text):
@@ -73,8 +68,7 @@ def card(ci, bi):
         f"👥 {escape(cat['name'])}\n\n"
         f"<b>Вид поддержки:</b> {escape(b['kind'])}\n"
         f"<b>Условия:</b> {escape(b['condition'])}\n"
-        f"<b>Куда обращаться:</b> {escape(b['office'])}\n\n"
-        f"<i>{NOTICE}</i>"
+        f"<b>Куда обращаться:</b> {escape(b['office'])}"
     )
     kb = InlineKeyboardBuilder()
     if "СФР" in b["office"]:
@@ -103,7 +97,6 @@ def about():
         f"Версия {VERSION}. Материал добавлен {SOURCE_DATE}.\n\n"
         "Перечень перенесён с пяти предоставленных скриншотов. "
         "Дата добавления не означает подтверждение актуальности всех льгот.\n\n"
-        f"{NOTICE}\n\n"
         '<a href="https://sfr.gov.ru/grazhdanam/socialnaya_podderzhka">Меры поддержки СФР</a>\n'
         '<a href="https://www.nalog.gov.ru/">ФНС России</a>\n'
         '<a href="https://mintrud.gov.ru/vozmozhnosti/maloobespechennym-grazhdam">Поддержка малообеспеченных — Минтруд</a>'

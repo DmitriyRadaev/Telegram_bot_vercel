@@ -58,7 +58,7 @@ class WebhookTests(unittest.TestCase):
         with patch.dict(os.environ, {"BOT_TOKEN": "", "WEBHOOK_SECRET": ""}):
             with TestClient(app) as client:
                 health = client.get("/").json()
-                self.assertEqual(health["version"], "2.0.0")
+                self.assertEqual(health["version"], "2.0.1")
                 self.assertEqual(health["benefits"], TOTAL_BENEFITS)
                 self.assertEqual(client.post("/api/webhook", json={}).status_code, 503)
         with patch.dict(os.environ, {
