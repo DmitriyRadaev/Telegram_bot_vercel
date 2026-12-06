@@ -8,14 +8,15 @@ from aiogram.types import Update
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import ValidationError
 
-from bot import dp
+from bot import VERSION, dp
+from catalog import CATEGORIES, TOTAL_BENEFITS
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
 
 @app.get("/")
 async def health():
-    return {"status": "ok"}
+    return {"status": "ok", "version": VERSION, "categories": len(CATEGORIES), "benefits": TOTAL_BENEFITS}
 
 
 @app.post("/api/webhook")

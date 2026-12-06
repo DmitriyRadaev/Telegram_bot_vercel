@@ -4,3 +4,5 @@ __pycache__/
 .env.*
 !.env.example
 .git/
+test_bot.py
+requirements-dev.txt
