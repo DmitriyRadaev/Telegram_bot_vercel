@@ -3,6 +3,27 @@
 Версия Untitled-1.py для aiogram 3 + FastAPI. Исходный файл не изменён.
 Логика меню и поиска сохранена. База данных для текущих функций не нужна.
 
+## Текущее размещение
+
+- Бот: https://t.me/Benefitssss_bot
+- Production: https://telegram-bot-vercel-tawny-iota.vercel.app
+- Webhook: https://telegram-bot-vercel-tawny-iota.vercel.app/api/webhook
+- Проект Vercel: `telegram-bot-vercel`, аккаунт/команда `me-4f12`.
+
+Токен и WEBHOOK_SECRET заданы как защищённые переменные Production в Vercel.
+Публикация выполнена через CLI. Автодеплой из GitHub пока не подключён:
+для него нужно добавить GitHub в Login Connections аккаунта Vercel,
+затем подключить репозиторий в настройках Git проекта.
+
+Чтобы опубликовать обновления из этой папки при сохранённом входе в Vercel:
+
+```powershell
+npx --yes vercel@latest deploy --prod --yes
+```
+
+При прежнем production-адресе и WEBHOOK_SECRET заново подключать webhook
+после обновления кода не требуется.
+
 ## Размещение
 
 1. Создайте GitHub-репозиторий и загрузите содержимое этой папки в его корень.
